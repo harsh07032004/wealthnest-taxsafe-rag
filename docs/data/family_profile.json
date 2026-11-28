@@ -1,0 +1,12 @@
+{
+  "_note": "Synthetic demo family. No real personal data.",
+  "family": [
+    {"id": "m1", "name": "Arjun", "relation": "self", "age": 45, "regime": "new", "salary": 2075000, "other_income": 0},
+    {"id": "m2", "name": "Meera", "relation": "spouse", "age": 42, "regime": "new", "salary": 900000, "other_income": 0},
+    {"id": "m3", "name": "Kamala", "relation": "parent", "gender": "female", "age": 68, "regime": "old", "other_income": 300000},
+    {"id": "m4", "name": "Rohan", "relation": "adult child", "age": 22, "regime": "new", "other_income": 0}
+  ],
+  "fds": [
+    {"id": "fd1", "owner": "m1", "bank": "Demo Bank", "principal": 500000, "rate": 7.0}
+  ]
+}

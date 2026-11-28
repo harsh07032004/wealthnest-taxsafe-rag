@@ -1,0 +1,4 @@
+matplotlib>=3.7
+pytest>=7
+# optional, for --llm
+anthropic>=0.40

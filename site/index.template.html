@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaxSafe for WealthGPT</title>
+<meta name="description" content="Tax answers for a family wealth app that use the family's own data and never make up a number. WealthNest Case Study 2026, Track 2, Sub-track C.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <span class="mark">TaxSafe</span>
+    <nav><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#results">Results</a><a href="https://github.com/harsh07032004/wealthnest-taxsafe-rag">Code</a></nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <p class="eyebrow">WealthNest National Case Study Challenge 2026 · Track 2 · Sub-track C (AI) · WealthGPT reliability</p>
+  <h1>“How much tax will I save if I move this FD into a debt fund?”</h1>
+  <p class="lede">For most families the honest answer is <strong>₹0</strong>. Debt funds have been taxed at slab rate since April 2023. A chatbot that confidently says otherwise is worse than no chatbot at all.</p>
+  <p class="lede">TaxSafe is how I'd make WealthGPT answer this kind of question: from the family's own linked data, with every rupee computed by code and checked before it's shown. The language model writes the sentences. It never gets to write a number.</p>
+  <div class="cta"><a class="btn" href="#try">Try it in your browser</a><a class="btn ghost" href="TeamHarsh_Tech.pdf">Read the deck (PDF)</a></div>
+  <p class="byline">Harsh Kumar · B.Tech CSE (AI/ML), BIT Mesra · Team Harsh</p>
+</section>
+
+<section id="problem" class="wrap">
+  <h2>Why this question is harder than it looks</h2>
+  <p class="intro">I worked through the brief's question by hand for a few families and kept finding cases where a fluent but approximate answer is badly wrong. Three of them:</p>
+  <div class="cards3">
+    <article class="card">
+      <span class="tag">The ₹12 lakh cliff</span>
+      <p class="big">{{CLIFF_TAX}}</p>
+      <p>That's the tax caused by <b>{{CLIFF_INTEREST}}</b> of FD interest for someone whose other income is exactly ₹12 lakh (new regime). Below the line the 87A rebate makes tax nil. Just above it, marginal relief taxes almost every extra rupee. A “10% slab” answer would say {{CLIFF_NAIVE}}.</p>
+    </article>
+    <article class="card">
+      <span class="tag">“This FD” has dates</span>
+      <p class="big">{{AA_FY}}</p>
+      <p>That's the interest that actually falls in FY 2026-27 for a {{AA_PRINCIPAL}} FD at {{AA_RATE}} opened in October. Rate × principal says {{AA_FULL}}. Tax follows accrual, so the dates in the Account Aggregator data matter as much as the rate.</p>
+    </article>
+    <article class="card">
+      <span class="tag">Families, not individuals</span>
+      <p class="big">₹0</p>
+      <p>That's what you save by putting the FD in your spouse's name: the interest is clubbed back to you. Put it with a 68-year-old parent on the old regime and the family can save real money. WealthNest knows the whole family; a generic chatbot doesn't.</p>
+    </article>
+  </div>
+  <p class="aside">Add the regime question (a tax-saver FD saves money under the old regime and nothing under the new one), surcharge bands and cess, and you have a calculation that should never be left to text prediction.</p>
+</section>
+
+<section id="how" class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Read the question.</b> Pick out the intent and the details: amount, rate, regime, target (debt fund, tax-saver FD, a family member). English and everyday Hinglish both work.</li>
+    <li><b>Fill gaps from the family's data.</b> FDs come from Account Aggregator (principal, rate, opening and maturity dates). Incomes, regimes and ages come from the family profile. If something still matters and is missing, it <i>asks</i>. It never assumes a regime.</li>
+    <li><b>Compute.</b> A plain tax engine handles old and new regime slabs, the 87A rebate with marginal relief, surcharge, cess, 80C, 80TTA/80TTB, debt-fund and equity rules, and family clubbing. Its rules live in one versioned file with a source for every value. Its output is a <i>ledger</i> of numbers.</li>
+    <li><b>Find the rules to cite.</b> Rule cards are generated from that same file, then retrieved with BM25 plus query expansion based on the intent. People ask “will I save tax”; the rule that decides it is called s.50AA.</li>
+    <li><b>Write the answer.</b> Either a fixed template or an LLM that may only use placeholders like <code>&#123;&#123;saving.debt_mf&#125;&#125;</code>. In placeholder mode the model never sees the family's amounts at all.</li>
+    <li><b>Check every number.</b> Each figure in the reply must exist in the ledger or come from the user, and every “from A to B, saving C” must add up. If anything fails, the reply is blocked and the safe version is shown instead.</li>
+  </ol>
+  <p class="aside">The same engine and checker power <b>Smart Insights</b>: home-screen cards like “Priya's FD interest is pushing her past the rebate limit” or “this FD would be taxed less in Kamala's name”. A proactive card has to meet the same bar as a chat answer.</p>
+</section>
+
+<section id="try" class="wrap">
+  <h2>Try it</h2>
+  <p class="intro">This runs the actual Python package from the repository inside your browser (via Pyodide). Nothing is sent anywhere. The families are synthetic.</p>
+  <div class="demo">
+    <div class="controls">
+      <label>Family data
+        <select id="profile">
+          <option value="family">Arjun's family (new regime, ₹5L FD, mother Kamala 68, son Rohan 22)</option>
+          <option value="aa">Linked via Account Aggregator (₹8L FD opened Oct 2026)</option>
+          <option value="none">No linked data: answer from the question only</option>
+        </select>
+      </label>
+      <textarea id="q" rows="2">How much tax will I save if I move this FD into a debt fund?</textarea>
+      <div class="chips" id="chips"></div>
+      <div class="row gap">
+        <button class="btn" id="ask" disabled>Loading Python…</button>
+        <button class="btn ghost" id="insights" disabled>Show Smart Insights</button>
+        <label class="check"><input type="checkbox" id="tamper"> Simulate a hallucinating LLM</label>
+      </div>
+    </div>
+    <div class="out" id="out"><p class="muted">The answer will appear here.</p></div>
+  </div>
+</section>
+
+<section id="results" class="wrap">
+  <h2>How I tested it</h2>
+  <div class="cards3">
+    <article class="card"><span class="tag">Golden set</span><p class="big">{{GOLDEN}}</p><p>Hand-worked questions, each checked to the rupee or expected to ask, refuse or explain. They include the rebate cliff, surcharge relief, senior citizens, clubbing, two FDs with no clue which one is meant, Hinglish, and Account Aggregator data.</p></article>
+    <article class="card"><span class="tag">Hallucination stress test</span><p class="big">{{CATCH}}</p><p>Of {{MUTANTS}} deliberately broken answers, made the way models really slip with numbers, the checker blocked this many. A simple “is this number anywhere in the context” check caught {{BASELINE}}. Correct answers wrongly blocked: {{FALSE_BLOCK}}.</p></article>
+    <article class="card"><span class="tag">Retrieval</span><p class="big">{{RECALL_RAW}} → {{RECALL_EXP}}</p><p>The share of the rules that change the answer that are found from the question alone, before and after expanding the query from the intent.</p></article>
+  </div>
+  <table class="kinds"><thead><tr><th>Kind of wrong number injected</th><th>Blocked</th></tr></thead><tbody>{{KIND_ROWS}}</tbody></table>
+  <p class="aside">The {{MISSES}} that slip through are errors that happen to equal another real figure in the same answer (for example ₹15,000 × 10 = the ₹1,50,000 80C limit). The fix is to tie each number to the exact ledger entry it claims to be. That's next on the list.</p>
+</section>
+
+<section class="wrap">
+  <h2>What I'd tell the team before shipping</h2>
+  <ul class="plain">
+    <li><b>Measure the unsupported-number rate in production</b> (target: zero) next to the clarify and block rates. A rising block rate means the parser needs work, not that the checker is too strict.</li>
+    <li><b>Ship rule changes like code.</b> When the Budget changes slabs, edit one file, run the golden set and the stress test in CI, and get a CA's sign-off on the new ruleset version.</li>
+    <li><b>Hand off when unsure.</b> Every block or clarification is a natural moment to offer a call with a WealthNest adviser.</li>
+  </ul>
+  <h3>Limits, honestly</h3>
+  <ul class="plain">
+    <li>The test set is small and synthetic. It covers each rule path, not real traffic.</li>
+    <li>The rules are Finance Act 2025 rates carried into FY 2026-27. They need a CA's review before real use.</li>
+    <li>It compares one financial year and assumes the new option earns the FD's rate. Every answer says so.</li>
+    <li>I couldn't spend real time inside the WealthNest app or with WealthGPT. My product notes come from the brief, the App Store listing (v3.0.2) and wealthnest.ai.</li>
+  </ul>
+</section>
+
+<footer class="wrap foot">
+  <p>Harsh Kumar · BIT Mesra · <a href="https://github.com/harsh07032004/wealthnest-taxsafe-rag">Source on GitHub</a> · <a href="TeamHarsh_Tech.pdf">Deck</a></p>
+  <p class="muted">A case-study entry, not tax advice. All people and amounts on this page are made up.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "_note": "Synthetic Account Aggregator payload (ReBIT TERM_DEPOSIT Summary subset). Not real data.",
+  "members": [
+    {"id": "m1", "name": "Arjun", "relation": "self", "age": 45, "regime": "new", "salary": 2075000, "other_income": 0},
+    {"id": "m3", "name": "Kamala", "relation": "parent", "gender": "female", "age": 68, "regime": "old", "other_income": 300000}
+  ],
+  "accounts": [
+    {"linkedTo": "m1", "type": "TERM_DEPOSIT", "fipName": "Demo Bank", "maskedAccNumber": "XXXXXX4821",
+     "Summary": {"principalAmount": "800000", "interestRate": "7.25", "openingDate": "2026-10-15",
+                 "maturityDate": "2028-10-15", "compoundingFrequency": "QUARTERLY", "interestPayout": "ON_MATURITY"}}
+  ]
+}

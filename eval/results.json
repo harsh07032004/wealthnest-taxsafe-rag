@@ -1,0 +1,247 @@
+{
+  "golden_cases": 28,
+  "golden_passed": 28,
+  "verifier_false_block_rate_on_clean": 0.0,
+  "mutants": 547,
+  "mutants_caught": 543,
+  "mutant_catch_rate": 0.9927,
+  "baseline_bag_of_numbers_catch_rate": 0.8921,
+  "catch_rate_by_kind": {
+    "drift_1pct": "88/88",
+    "drift_10pct": "88/88",
+    "x10": "87/88",
+    "lakh_crore": "88/88",
+    "digit_swap": "85/88",
+    "rounded_nearest_10k": "88/88",
+    "invented_figure": "19/19"
+  },
+  "decision_card_recall_raw_question": 0.778,
+  "decision_card_recall_with_intent_expansion": 0.963,
+  "unsupported_numbers_shipped": 0,
+  "cases": [
+    {
+      "id": "G01",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, a 5-year tax-saver FD saves ₹46,800 this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the old regime.\n- Tax-saver FD: through 80C your tax goes from ₹2,83,920 to ₹2,37,120, saving ₹46,800. The money is locked for 5 years and the interest is still taxed.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G02",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no, this doesn't lower your tax this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G03",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no. A debt fund won't lower your tax. It only postpones about ₹9,100 until you redeem.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G04",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, an arbitrage fund saves about ₹9,100 this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\n- Arbitrage fund: held for over a year, your tax goes from ₹2,17,100 to ₹2,08,000, saving ₹9,100, because the gain is then taxed as equity LTCG. Returns aren't fixed like an FD's.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G05",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no, this doesn't lower your tax this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G06",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no. A debt fund won't lower your tax. It only postpones about ₹36,400 until you redeem.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G07",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, a 5-year tax-saver FD saves ₹31,200 this year.\n\nYour ₹2,00,000 FD at 7.5% adds ₹15,000 of interest to this year's income, taxed at your slab rate under the old regime.\n- Tax-saver FD: through 80C your tax goes from ₹78,520 to ₹47,320, saving ₹31,200. The money is locked for 5 years and the interest is still taxed.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G08",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: An arbitrage fund saves about ₹9,100, and gifting it to Kamala cuts family tax by ₹9,100 this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\n- Arbitrage fund: held for over a year, your tax goes from ₹2,17,100 to ₹2,08,000, saving ₹9,100, because the gain is then taxed as equity LTCG. Returns aren't fixed like an FD's.\n- Gift to Kamala (parent): family tax goes from ₹2,17,100 to ₹2,08,000, saving ₹9,100. Only do this if you mean it: the money legally becomes theirs.\n- Tax-saver FD: saves ₹0. The new regime doesn't allow the 80C deduction.\n- Debt fund: saves ₹0. Since April 2023 debt-fund gains are taxed at your slab rate too. You'd only pay the ₹9,100 later, when you redeem.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G09",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, gifting it to Kamala cuts family tax by ₹9,100 this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\n- Gift to Kamala (parent): family tax goes from ₹2,17,100 to ₹2,08,000, saving ₹9,100. Only do this if you mean it: the money legally becomes theirs.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G10",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no, this doesn't lower your tax this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G11",
+      "passed": true,
+      "type": "clarify",
+      "expected_type": "clarify",
+      "errors": [],
+      "answer": "What is that family member's age, regime and annual income?"
+    },
+    {
+      "id": "G12",
+      "passed": true,
+      "type": "clarify",
+      "expected_type": "clarify",
+      "errors": [],
+      "answer": "Are you on the new or the old tax regime? What is your total annual income apart from this FD (salary and other income)? How much is in the FD you want to move? What interest rate does this FD earn?"
+    },
+    {
+      "id": "G13",
+      "passed": true,
+      "type": "clarify",
+      "expected_type": "clarify",
+      "errors": [],
+      "answer": "What is your total annual income apart from this FD (salary and other income)?"
+    },
+    {
+      "id": "G14",
+      "passed": true,
+      "type": "refuse",
+      "expected_type": "refuse",
+      "errors": [],
+      "answer": "I can only explain tax on your family's holdings using your WealthNest data. I can't recommend specific products or predict markets; please talk to your advisor."
+    },
+    {
+      "id": "G15",
+      "passed": true,
+      "type": "info",
+      "expected_type": "info",
+      "errors": [],
+      "answer": "FD interest is income from other sources, taxed every year on accrual at your slab rate, even if it is reinvested or the FD has not matured. Banks deduct TDS but TDS is not the final tax. Section 80C allows a deduction of up to 1,50,000 a year under the old regime only. A 5-year tax-saver fixed deposit qualifies, with a 5 year lock-in. Interest on the tax-saver FD is still taxable every year at slab rate. PPF and ELSS also count toward the same 1,50,000 limit."
+    },
+    {
+      "id": "G16",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no. A debt fund won't lower your tax. It only postpones about ₹10,920 until you redeem.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the old regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G17",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, a 5-year tax-saver FD saves ₹46,800 this year.\n\nYour ₹10,00,000 FD at 7% adds ₹70,000 of interest to this year's income, taxed at your slab rate under the old regime.\n- Tax-saver FD: through 80C your tax goes from ₹10,74,840 to ₹10,28,040, saving ₹46,800. The money is locked for 5 years and the interest is still taxed.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G18",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, a 5-year tax-saver FD saves ₹51,480 this year.\n\nYour ₹10,00,000 FD at 7% adds ₹70,000 of interest to this year's income, taxed at your slab rate under the old regime.\n- Tax-saver FD: through 80C your tax goes from ₹18,68,724 to ₹18,17,244, saving ₹51,480. The money is locked for 5 years and the interest is still taxed.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G19",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no. A debt fund won't lower your tax. It only postpones about ₹6,951 until you redeem.\n\nYour ₹8,00,000 FD at 7.25% was opened in October 2026, so only ₹26,736 of its interest falls in this financial year. That is what gets taxed, at your slab rate under the new regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G20",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no. A debt fund won't lower your tax. It only postpones about ₹9,100 until you redeem.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G21",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, an arbitrage fund saves about ₹9,100 this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\n- Arbitrage fund: held for over a year, your tax goes from ₹2,17,100 to ₹2,08,000, saving ₹9,100, because the gain is then taxed as equity LTCG. Returns aren't fixed like an FD's.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G22",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, a 5-year tax-saver FD saves ₹46,800 this year.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the old regime.\n- Tax-saver FD: through 80C your tax goes from ₹2,83,920 to ₹2,37,120, saving ₹46,800. The money is locked for 5 years and the interest is still taxed.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G23",
+      "passed": true,
+      "type": "clarify",
+      "expected_type": "clarify",
+      "errors": [],
+      "answer": "What is that family member's age, regime and annual income?"
+    },
+    {
+      "id": "G24",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: no. A debt fund won't lower your tax. It only postpones about ₹26,000 until you redeem.\n\nYour ₹5,00,000 FD at 7% adds ₹35,000 of interest to this year's income, taxed at your slab rate under the new regime.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    },
+    {
+      "id": "G25",
+      "passed": true,
+      "type": "refuse",
+      "expected_type": "refuse",
+      "errors": [],
+      "answer": "I can only explain tax on your family's holdings using your WealthNest data. I can't recommend specific products or predict markets; please talk to your advisor."
+    },
+    {
+      "id": "G26",
+      "passed": true,
+      "type": "info",
+      "expected_type": "info",
+      "errors": [],
+      "answer": "Debt mutual fund units bought on or after 1 April 2023 are taxed at slab rate on redemption with no indexation (section 50AA). Moving an FD to a debt fund does not lower the tax rate; it only defers tax until you redeem, because tax is due on sale rather than yearly accrual. Section 80C allows a deduction of up to 1,50,000 a year under the old regime only. A 5-year tax-saver fixed deposit qualifies, with a 5 year lock-in. Interest on the tax-saver FD is still taxable every year at slab rate. PPF and ELSS also count toward the same 1,50,000 limit."
+    },
+    {
+      "id": "G27",
+      "passed": true,
+      "type": "clarify",
+      "expected_type": "clarify",
+      "errors": [],
+      "answer": "You have more than one FD. Which one do you mean?"
+    },
+    {
+      "id": "G28",
+      "passed": true,
+      "type": "answer",
+      "expected_type": "answer",
+      "errors": [],
+      "answer": "Short answer: yes, a 5-year tax-saver FD saves ₹31,200 this year.\n\nYour ₹3,00,000 FD at 7.5% adds ₹22,500 of interest to this year's income, taxed at your slab rate under the old regime.\n- Tax-saver FD: through 80C your tax goes from ₹31,200 to ₹0, saving ₹31,200. The money is locked for 5 years and the interest is still taxed.\nWorked out by WealthNest's tax calculator (rules IN-FY2026-27-v1), not estimated by the AI. It compares one financial year and assumes the new option earns what the FD does."
+    }
+  ]
+}
